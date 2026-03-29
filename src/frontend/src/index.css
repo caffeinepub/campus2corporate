@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    --background: 0.08 0.01 265;
+    --foreground: 0.98 0 0;
+    --card: 0.1 0.01 265;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.1 0.015 265;
+    --popover-foreground: 0.95 0 0;
+    --primary: 0.6 0.22 265;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.15 0.02 265;
+    --secondary-foreground: 0.9 0 0;
+    --muted: 0.15 0.01 265;
+    --muted-foreground: 0.55 0.01 265;
+    --accent: 0.65 0.28 300;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.02 265;
+    --input: 0.2 0.02 265;
+    --ring: 0.6 0.22 265;
+    --chart-1: 0.6 0.22 265;
+    --chart-2: 0.65 0.28 300;
+    --chart-3: 0.7 0.2 200;
+    --chart-4: 0.75 0.2 150;
+    --chart-5: 0.8 0.2 50;
+    --sidebar: 0.08 0.01 265;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.6 0.22 265;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.15 0.02 265;
+    --sidebar-accent-foreground: 0.9 0 0;
+    --sidebar-border: 0.22 0.02 265;
+    --sidebar-ring: 0.6 0.22 265;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#06060f] text-white;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .grad-text {
+    @apply bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent;
+  }
+  .grad-btn {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold transition-all;
+  }
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl;
+  }
+  .section-pad {
+    @apply py-16 px-4;
+  }
+}
+
+/* Orb animation */
+@keyframes pulse-orb {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orb-pulse {
+  animation: pulse-orb 3s ease-in-out infinite;
+}
+.orbit-ring {
+  animation: orbit 8s linear infinite;
+}
+.orbit-ring-2 {
+  animation: orbit 12s linear infinite reverse;
+}
+
+/* Elegant custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #60a5fa 0%, #a78bfa 100%);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #6366f1 transparent;
+}
